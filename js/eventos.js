@@ -1,6 +1,39 @@
 /* Gerado por tools/build_pages.py a partir de EVENTS. Não editar à mão. */
 window.EVENTOS=[
  {
+  "slug": "entrega-escola-anibal-cavaco-silva-2026",
+  "date": "2026-12-10",
+  "end": "2026-12-10",
+  "title": [
+   "Entrega de tampas da Escola Prof. Dr. Aníbal Cavaco Silva",
+   "Cap hand-over at Prof. Dr. Aníbal Cavaco Silva School"
+  ],
+  "where": [
+   "Escola Prof. Dr. Aníbal Cavaco Silva, Boliqueime",
+   "Prof. Dr. Aníbal Cavaco Silva School, Boliqueime"
+  ],
+  "time": "",
+  "fee": [
+   "",
+   ""
+  ],
+  "poster": "entrega-escola-cavaco-silva-2026.jpg",
+  "alt": [
+   "Alunos do 6.º ano no recreio da escola, de braços no ar, com os sacos de tampas, caricas e rolhas que recolheram",
+   "Year 6 pupils in the school playground with their arms in the air, next to the bags of caps, metal caps and corks they collected"
+  ],
+  "share": [
+   "Entrega de tampas da Escola Prof. Dr. Aníbal Cavaco Silva",
+   "Cap hand-over at Prof. Dr. Aníbal Cavaco Silva School"
+  ],
+  "kind": [
+   "Recolha",
+   "Event"
+  ],
+  "thumb": "entrega-escola-cavaco-silva-2026.jpg",
+  "valor": 0
+ },
+ {
   "slug": "evento-moto-clube-de-faro-31-outubro-2026",
   "date": "2026-10-31",
   "end": "2026-10-31",
@@ -34,6 +67,39 @@ window.EVENTOS=[
   "valor": 0
  },
  {
+  "slug": "conversas-a-quinta-solidaria-2026",
+  "date": "2026-10-29",
+  "end": "2026-10-29",
+  "title": [
+   "Conversas à Quinta solidária",
+   "Charity Conversas à Quinta"
+  ],
+  "where": [
+   "Sede do Moto Clube Moncarapacho, Olhão",
+   "Moto Clube Moncarapacho headquarters, Olhão"
+  ],
+  "time": "",
+  "fee": [
+   "",
+   ""
+  ],
+  "poster": "cartaz-conversas-quinta-2026.jpg",
+  "alt": [
+   "Cartaz do jantar solidário Conversas à Quinta pelo Martim, quinta-feira, 29 de outubro de 2026, na sede do Moto Clube Moncarapacho",
+   "Card for the Conversas à Quinta charity dinner for Martim, Thursday 29 October 2026, at the Moto Clube Moncarapacho headquarters"
+  ],
+  "share": [
+   "Conversas à Quinta solidária",
+   "Charity Conversas à Quinta"
+  ],
+  "kind": [
+   "Jantar",
+   "Event"
+  ],
+  "thumb": "cartaz-conversas-quinta-2026.jpg",
+  "valor": 0
+ },
+ {
   "slug": "caminhada-26-setembro-2026",
   "date": "2026-09-26",
   "end": "2026-09-26",
@@ -56,15 +122,15 @@ window.EVENTOS=[
    "Poster for the charity walk on Saturday 26 September 2026 at 8:30"
   ],
   "share": [
-   "Caminhada solidária pelo Martim: sábado, 26 de setembro, às 8h30, da Escola de Vale Silves à Escola das Benfarras. Inscrição 10 €. Vem caminhar connosco!",
-   "Charity walk for Martim: Saturday 26 September at 8:30, from Vale Silves School to Benfarras School. Registration €10. Come and walk with us!"
+   "Na caminhada solidária de 26 de setembro, cerca de 100 pessoas caminharam pelo Martim e juntaram 2 100 € para os tratamentos!",
+   "At the charity walk on 26 September, about 100 people walked for Martim and raised €2,100 for his treatments!"
   ],
   "kind": [
    "Caminhada",
    "Walk"
   ],
   "thumb": "cartaz-caminhada.jpg",
-  "valor": 0
+  "valor": 2100.0
  },
  {
   "slug": "noite-de-baile-14-agosto-2026",
