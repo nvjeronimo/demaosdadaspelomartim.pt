@@ -105,7 +105,9 @@ p{margin:0 0 1em;max-width:62ch}
 .lang a[aria-current]{background:var(--ink);color:#fff}
 .nav .btn{padding:.75em 1.1em;font-size:.95rem}
 .navlink{font-weight:700;color:var(--ink);padding:8px 6px}
-@media (max-width:1020px){.tabs{display:none}}
+.tabs a{white-space:nowrap}
+@media (max-width:1240px){.tabs{gap:0}.tabs a{padding:10px 9px 12px;font-size:.9rem}.tabs a::after{left:9px;right:9px}.nav{gap:12px}}
+@media (max-width:1080px){.tabs{display:none}}
 @media (max-width:760px){.nav .btn-red,.navlink{display:none}}
 
 /* ============ HERO: cover + page ============ */
@@ -2020,9 +2022,9 @@ footer .fine a[href*="nelsonjeronimo.pt"]:hover,footer .fine a[href*="nelsonjero
 .ac-cab{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-bottom:6px}
 .regra .ac-ic,.ac-tile .ac-ic{width:44px;height:44px;margin:0}
 .ac-cab h3{margin:0}
-.ac-saco{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 0!important;font-size:.95rem!important;color:var(--ink)!important}
-.ac-saco b{color:var(--green)}
-.regra.no .ac-saco{color:var(--red-ink)!important;font-weight:700}
+.ac-saco{margin:2px 0 0!important;font-size:.95rem!important;color:var(--pencil,#5b6478)!important}
+.ac-saco::before{content:"("}.ac-saco::after{content:")"}
+.regra.no .ac-saco{color:var(--red-ink)!important}
 .ac-selo{font:400 1.25rem/1 var(--hand);color:var(--green)}
 .regra.no .ac-selo{color:var(--red-ink)}
 .ac-porque{display:block;font-size:.9rem;color:var(--pencil);margin-top:1px}
