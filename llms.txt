@@ -35,6 +35,7 @@ The site is in Portuguese with an English version at https://demaosdadaspelomart
 - [A história do Martim](https://demaosdadaspelomartim.pt/historia.html)
 - [Eventos](https://demaosdadaspelomartim.pt/eventos/): caminhadas, bailes, torneios e o BFF Solidário
 - [Novidades](https://demaosdadaspelomartim.pt/novidades.html)
+- [O que aceito e o que não](https://demaosdadaspelomartim.pt/o-que-aceito.html): que tampas, caricas e rolhas são aceites e quais não, com procura
 - [Jogos das tampinhas](https://demaosdadaspelomartim.pt/jogos.html): o desafio com diploma e outros jogos para aprender a separar
 - [Brochura em PDF](https://demaosdadaspelomartim.pt/brochura.html)
 

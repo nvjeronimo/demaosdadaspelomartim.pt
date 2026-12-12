@@ -413,11 +413,11 @@ document.querySelectorAll('[data-year]').forEach(e=>{e.textContent=new Date().ge
   const sj=document.querySelector('script[src*="js/site.js"]'),R0=sj?sj.getAttribute('src').replace(/js\/site\.js.*$/,''):'',R=R0+(EN?'en/':'');
   const home=R+'index.html',aqui=document.body.classList.contains('compacta');
   /* pela ordem das secções da página inicial */
-  const curtos=EN?['Help','Money','Challenge','Drop-off','Story','Partners','Events','Album','Questions','Contact']:['Ajudar','Dinheiro','Desafio','Entregar','História','Parceiros','Eventos','Álbum','Perguntas','Contacto'];
-  const nesta=EN?[['How to help','caps, a donation or your time','#ajudar'],['Where the money goes','the BigBag maths','#h-conta'],['The bottle-cap challenge','play and win the certificate','#ficha'],['Where to drop off','21 collection points','#entregar'],['My story','told by me','#historia'],['Partners','who turns caps into treatment','#parceiros'],['Events','the next one and past ones','#eventos'],['Album','my team in photos','#album'],['Questions','what is accepted and much more','#perguntas'],['Contact','talk to my parents','#contactos']]:[['Como ajudar','tampas, donativo ou tempo','#ajudar'],['Para onde vai o dinheiro','a conta dos BigBags','#h-conta'],['O desafio das tampinhas','joga e ganha o diploma','#ficha'],['Onde entregar','21 pontos de recolha','#entregar'],['A minha história','contada por mim','#historia'],['Parceiros','quem transforma as tampas','#parceiros'],['Eventos','o próximo e os que já foram','#eventos'],['Álbum','a minha equipa em fotos','#album'],['Perguntas','o que é aceite e muito mais','#perguntas'],['Contacto','fala com os meus pais','#contactos']];
+  const curtos=EN?['Help','Accepted','Money','Challenge','Drop-off','Story','Partners','Events','Album','Questions','Contact']:['Ajudar','Aceito','Dinheiro','Desafio','Entregar','História','Parceiros','Eventos','Álbum','Perguntas','Contacto'];
+  const nesta=EN?[['How to help','caps, a donation or your time','#ajudar'],['Which bag does it go in?','what I accept and what I don\'t','#aceito'],['Where the money goes','the BigBag maths','#h-conta'],['The bottle-cap challenge','play and win the certificate','#ficha'],['Where to drop off','21 collection points','#entregar'],['My story','told by me','#historia'],['Partners','who turns caps into treatment','#parceiros'],['Events','the next one and past ones','#eventos'],['Album','my team in photos','#album'],['Questions','what is accepted and much more','#perguntas'],['Contact','talk to my parents','#contactos']]:[['Como ajudar','tampas, donativo ou tempo','#ajudar'],['Em que saco vai?','o que aceito e o que não','#aceito'],['Para onde vai o dinheiro','a conta dos BigBags','#h-conta'],['O desafio das tampinhas','joga e ganha o diploma','#ficha'],['Onde entregar','21 pontos de recolha','#entregar'],['A minha história','contada por mim','#historia'],['Parceiros','quem transforma as tampas','#parceiros'],['Eventos','o próximo e os que já foram','#eventos'],['Álbum','a minha equipa em fotos','#album'],['Perguntas','o que é aceite e muito mais','#perguntas'],['Contacto','fala com os meus pais','#contactos']];
   /* "Novidades do Martim" entra a seguir aos eventos, quando há novidades publicadas no painel (a secção só aparece nesse caso) */
-  if(Array.isArray(window.NOVIDADES)&&window.NOVIDADES.length){nesta.splice(7,0,EN?['Martim\'s news','what I have learned and achieved','#novidades']:['Novidades do Martim','o que tenho aprendido e conquistado','#novidades']);curtos.splice(7,0,EN?'News':'Novidades')}
-  const outras=EN?[['Games and certificate','jogos.html'],['News','novidades.html'],['Map of points','mapa.html'],['Events (all)','eventos/'],['My full story','historia.html'],['Organise a collection','organiza.html'],['Poster to print','cartaz.html'],['Booklet','brochura.html']]:[['Jogos e diploma','jogos.html'],['Novidades','novidades.html'],['Mapa dos pontos','mapa.html'],['Eventos (todos)','eventos/'],['A minha história completa','historia.html'],['Organiza uma recolha','organiza.html'],['Cartaz para imprimir','cartaz.html'],['Brochura','brochura.html']];
+  if(Array.isArray(window.NOVIDADES)&&window.NOVIDADES.length){nesta.splice(8,0,EN?['Martim\'s news','what I have learned and achieved','#novidades']:['Novidades do Martim','o que tenho aprendido e conquistado','#novidades']);curtos.splice(8,0,EN?'News':'Novidades')}
+  const outras=EN?[['What I accept and what I don\'t','o-que-aceito.html'],['Games and certificate','jogos.html'],['News','novidades.html'],['Map of points','mapa.html'],['Events (all)','eventos/'],['My full story','historia.html'],['Organise a collection','organiza.html'],['Poster to print','cartaz.html'],['Booklet','brochura.html']]:[['O que aceito e o que não','o-que-aceito.html'],['Jogos e diploma','jogos.html'],['Novidades','novidades.html'],['Mapa dos pontos','mapa.html'],['Eventos (todos)','eventos/'],['A minha história completa','historia.html'],['Organiza uma recolha','organiza.html'],['Cartaz para imprimir','cartaz.html'],['Brochura','brochura.html']];
   const li=(n,t,s,h,pg)=>`<li><a class="ind__a" href="${h}"${pg?' data-pg':''}><span class="ind__n">${n}</span><span class="ind__t"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="ind__dots" aria-hidden="true"></span><svg class="ind__go" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>`;
   const dlg=document.createElement('dialog');dlg.className='indice-dlg';dlg.setAttribute('data-lenis-prevent','');/* a roda do rato faz scroll no índice, não na página por trás */dlg.setAttribute('aria-labelledby','ind-tit');
   dlg.innerHTML=`<div class="ind"><button class="ind__x" type="button" aria-label="${EN?'Close the index':'Fechar o índice'}">×</button><p class="hand ind__k">${EN?'my notebook':'o meu caderno'}</p><h2 id="ind-tit">${EN?'Index.':'Índice.'}</h2>
@@ -468,4 +468,28 @@ document.querySelectorAll('[data-year]').forEach(e=>{e.textContent=new Date().ge
     e.preventDefault();dlg.close();if(calm){location.href=a.href;return}
     folha.classList.add('vira');setTimeout(()=>location.href=a.href,620)}));
   addEventListener('pageshow',()=>folha.classList.remove('vira'));
+})();
+
+/* ---------- o que aceito: procurar o que tens na mão (página o-que-aceito.html e secção #aceito da página inicial) ---------- */
+(()=>{
+  const N=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const raiz=t=>t.length>3&&t.endsWith('s')?t.slice(0,-1):t;/* "rolhas" encontra "rolha" */
+  document.querySelectorAll('.ac-busca').forEach(f=>{
+    const L=document.getElementById(f.dataset.ac);if(!L)return;
+    const q=f.querySelector('input'),x=f.querySelector('.ac-limpar'),st=f.querySelector('.ac-estado'),nada=L.querySelector('.ac-nada'),so=L.classList.contains('ac-so'),st0=st.textContent;
+    f.hidden=false;
+    const run=()=>{
+      const w=N(q.value).split(/[^a-z0-9]+/).filter(Boolean).map(raiz);let n=0;
+      L.querySelectorAll('li[data-k]').forEach(li=>{const ok=w.every(t=>li.dataset.k.includes(t));li.hidden=!ok;if(ok)n++});
+      L.querySelectorAll('[data-g]').forEach(g=>{g.hidden=!g.querySelector('li[data-k]:not([hidden])')});
+      const vazio=!w.length;
+      if(so)L.hidden=vazio;
+      nada.hidden=vazio||n>0;x.hidden=!q.value;
+      st.textContent=vazio?st0:n?(EN?(n===1?'Found 1 thing:':`Found ${n} things:`):(n===1?'Encontrei 1 coisa:':`Encontrei ${n} coisas:`)):(EN?'Nothing found.':'Não encontrei nada.');
+    };
+    q.addEventListener('input',run);
+    q.addEventListener('keydown',e=>{if(e.key==='Escape'&&q.value){q.value='';run()}});
+    x.addEventListener('click',()=>{q.value='';run();q.focus()});
+    if(q.value)run();/* o browser pode repor o texto ao voltar atrás */
+  });
 })();
