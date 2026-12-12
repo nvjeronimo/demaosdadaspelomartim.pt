@@ -472,20 +472,30 @@ document.querySelectorAll('[data-year]').forEach(e=>{e.textContent=new Date().ge
 
 /* ---------- o que aceito: procurar o que tens na mão (página o-que-aceito.html e secção #aceito da página inicial) ---------- */
 (()=>{
-  const N=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const raiz=t=>t.length>3&&t.endsWith('s')?t.slice(0,-1):t;/* "rolhas" encontra "rolha" */
+  const VAZIAS=new Set(['das','dos','com','para','uma','umas','uns','sem','que','the','and','with','from','for','its']);
+  const SOLTAS=new Set(['tampa','garrafa','frasco','embalagem','lata','cap','lid','bottle','jar']);
   document.querySelectorAll('.ac-busca').forEach(f=>{
     const L=document.getElementById(f.dataset.ac);if(!L)return;
     const q=f.querySelector('input'),x=f.querySelector('.ac-limpar'),st=f.querySelector('.ac-estado'),nada=L.querySelector('.ac-nada'),so=L.classList.contains('ac-so'),st0=st.textContent;
     f.hidden=false;
     const run=()=>{
-      const w=N(q.value).split(/[^a-z0-9]+/).filter(Boolean).map(raiz);let n=0;
-      L.querySelectorAll('li[data-k]').forEach(li=>{const ok=w.every(t=>li.dataset.k.includes(t));li.hidden=!ok;if(ok)n++});
+      /* palavras curtas e de ligação não contam; "tampa", "garrafa", "frasco"... ajudam mas não são obrigatórias */
+      const w=N(q.value).split(/[^a-z0-9]+/).filter(t=>t.length>2&&!VAZIAS.has(t)).map(raiz);
+      let req=w.filter(t=>!SOLTAS.has(t));if(!req.length)req=w;
+      const lis=[...L.querySelectorAll('li[data-k]')];
+      /* cada palavra tem de ser o início de uma palavra da lista ("top" não encontra "stopper"); as palavras soltas só desempatam */
+      const tem=(li,t)=>(' '+li.dataset.k).includes(' '+t),extra=w.filter(t=>!req.includes(t));
+      const conta=li=>{const r=req.filter(t=>tem(li,t)).length;return r?r*10+extra.filter(t=>tem(li,t)).length:0};
+      const pts=lis.map(conta),max=Math.max(0,...pts),todas=Math.floor(max/10)===req.length;
+      /* primeiro o que tem todas as palavras; se nada tiver, o que tem mais ("Talvez seja isto") */
+      let n=0;lis.forEach((li,i)=>{const ok=!w.length||(max>0&&pts[i]===max);li.hidden=!ok;if(ok)n++});
       L.querySelectorAll('[data-g]').forEach(g=>{g.hidden=!g.querySelector('li[data-k]:not([hidden])')});
       const vazio=!w.length;
       if(so)L.hidden=vazio;
       nada.hidden=vazio||n>0;x.hidden=!q.value;
-      st.textContent=vazio?st0:n?(EN?(n===1?'Found 1 thing:':`Found ${n} things:`):(n===1?'Encontrei 1 coisa:':`Encontrei ${n} coisas:`)):(EN?'Nothing found.':'Não encontrei nada.');
+      st.textContent=vazio?st0:!n?(EN?'Nothing found.':'Não encontrei nada.'):!todas?(EN?'Maybe it’s this:':'Talvez seja isto:'):(EN?(n===1?'Found 1 thing:':`Found ${n} things:`):(n===1?'Encontrei 1 coisa:':`Encontrei ${n} coisas:`));
     };
     q.addEventListener('input',run);
     q.addEventListener('keydown',e=>{if(e.key==='Escape'&&q.value){q.value='';run()}});
