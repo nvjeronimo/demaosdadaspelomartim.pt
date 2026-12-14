@@ -83,10 +83,10 @@ window.EVENTOS=[
    "",
    ""
   ],
-  "poster": "cartaz-conversas-quinta-2026.jpg",
+  "poster": "conversas-quinta-2026.jpg",
   "alt": [
-   "Cartaz do jantar solidário Conversas à Quinta pelo Martim, quinta-feira, 29 de outubro de 2026, na sede do Moto Clube Moncarapacho",
-   "Card for the Conversas à Quinta charity dinner for Martim, Thursday 29 October 2026, at the Moto Clube Moncarapacho headquarters"
+   "Fotografia de grupo no jantar Conversas à Quinta, na sede do Moto Clube Moncarapacho: dezenas de motards e amigos a sorrir, à frente de um mural com uma estrada de montanha e de um cheque solidário",
+   "Group photo at the Conversas à Quinta dinner, at the Moto Clube Moncarapacho headquarters: dozens of bikers and friends smiling in front of a mountain-road mural and a charity cheque"
   ],
   "share": [
    "Conversas à Quinta solidária",
@@ -96,7 +96,7 @@ window.EVENTOS=[
    "Jantar",
    "Event"
   ],
-  "thumb": "cartaz-conversas-quinta-2026.jpg",
+  "thumb": "conversas-quinta-2026.jpg",
   "valor": 0
  },
  {
