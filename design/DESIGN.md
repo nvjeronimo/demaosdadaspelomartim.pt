@@ -609,6 +609,8 @@ A plain ruled list (max 880px, 2px ink top rule, 1.5px rule rows). Each question
 - **Timeline:** a 3px action-colour line with ring dots, handwritten times in pen and 1.08rem entries.
 - **How-to box:** a white 18px card with a checklist of 18px ink-outlined boxes filled with the highlighter wash.
 - **Actions:** buttons for add-to-calendar (`.ics` download) and copy link ("Link copiado").
+- **After the event:** once an event has happened its page is rewritten in the past tense: no sign-up box and no add-to-calendar button. A "Resultado" row joins the fact sheet, and the how-to box becomes "Como correu" with the people and the amount raised. An amount goes in only when the family or the organisers published it; otherwise the page says what the money paid for, with no figure.
+- **Picture:** the framed image is usually the poster, captioned "o cartaz". When there is no poster, a real photo of the day takes its place, with its own handwritten caption (`cap` in `tools/eventos_antigos.py`, e.g. "o dia da entrega", "o jantar"). Never use a made-up poster in place of a real one.
 - **Results:** a two-column `.tally` of Bricolage figures.
 - **Media:** a video row of 9:16 slides and a three-column framed gallery with tall and wide spans and small alternating tilts.
 - **Navigation:** previous / all events / next, with uppercase labels over Bricolage titles and a pill "all events" button.
