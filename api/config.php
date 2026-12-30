@@ -97,5 +97,18 @@ function exige_prova(PDO $db, array $in): string {
 }
 /* sinais de um pedido duvidoso que passou a prova: 3 ou mais links no texto */
 function muitos_links(string $t): bool { return preg_match_all('~https?://|www\.~i', $t) >= 3; }
+/* um link num campo curto (nome, contacto, localidade…): http://, www. ou "dominio.pt/..." */
+function tem_link(string $t): bool { return (bool) preg_match('~://|\bwww\.|[\p{L}\d-]\.\p{L}{2,}/~iu', $t); }
+/* primeiro nome para cumprimentar, só se for feito de letras, hífen ou apóstrofo; senão '' (cumprimento sem nome).
+   Usar sempre que um email for para um endereço escrito pelo visitante. */
+function primeiro_nome(string $n): string {
+  $p = preg_split('/\s+/u', trim($n))[0] ?? '';
+  return preg_match("/^\p{L}[\p{L}\p{M}'’-]{0,39}$/u", $p) ? $p : '';
+}
+/* contadores simples (spam descartado, etc.), para ver se há ondas: SELECT * FROM contadores */
+function conta(PDO $db, string $k): void {
+  $db->exec('CREATE TABLE IF NOT EXISTS contadores(chave TEXT PRIMARY KEY, n INT, ultimo TEXT)');
+  $db->prepare('INSERT INTO contadores VALUES (?, 1, ?) ON CONFLICT(chave) DO UPDATE SET n = n + 1, ultimo = excluded.ultimo')->execute([$k, date('c')]);
+}
 const MARCA_DUVIDA = '[verificar: possível spam] ';
 const PALAVROES = '/(merd|foda|fod[ae]|caralh|puta|put[ao]|cabr[aã]o|paneleir|cona\b|piç|pila\b|idiota|estupid|fuck|shit|bitch|dick|porn)/iu';

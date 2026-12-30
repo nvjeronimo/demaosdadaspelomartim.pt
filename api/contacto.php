@@ -12,11 +12,14 @@ $contacto = trim(mb_substr(strip_tags($in['contacto'] ?? ''), 0, 120));
 $msg = trim(mb_substr(strip_tags($in['mensagem'] ?? ''), 0, 3000));
 $quero = array_slice(array_map(fn($x) => mb_substr(strip_tags((string)$x), 0, 40), (array)($in['quero'] ?? [])), 0, 6);
 $lang = ($in['lang'] ?? 'pt') === 'en' ? 'en' : 'pt';
+/* link no nome: é robô (dez 2026, onda no site do 9 Meses). Responde como se tivesse corrido bem, não envia nem guarda, só conta. */
+if (tem_link($nome)) { guarda_gasta($db, $prova); conta($db, 'contacto_link_nome'); responde(['ok' => true]); }
 if ($nome === '' || $contacto === '' || empty($in['consentimento'])) responde(['ok' => false, 'why' => 'campos'], 422);
 if (!limite($db, 'contacto', 5, 3600)) responde(['ok' => false, 'why' => 'limite'], 429);
 guarda_gasta($db, $prova);
 /* passou a prova mas tem ar de máquina (todas as opções assinaladas, ou a mensagem cheia de links): chega marcado */
-$duvida = count($quero) >= 5 || muitos_links($msg);   // o formulário tem 5 opções
+$duvida = count($quero) >= 5 || muitos_links($msg) || tem_link($contacto);   // o formulário tem 5 opções
+if ($duvida) conta($db, 'contacto_duvida');
 $q = $quero ? implode(', ', $quero) : 'outra coisa';
 $texto = "Nova mensagem do site demaosdadaspelomartim.pt\n\n"
        . "Nome: $nome\nContacto: $contacto\nQuer: $q\nIdioma: " . strtoupper($lang) . "\n\n"
