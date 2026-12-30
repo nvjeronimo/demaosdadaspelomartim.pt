@@ -709,7 +709,7 @@ Six games under one subhero, with chip anchors at the top. First comes the bottl
 ### Year Counter, Schools and Email Notifications
 - **Year counter** (home, under the latest result): a night-blue card with the year in handwriting and three figures (kg delivered, € for treatments, treatment days), computed from the kilos the parents enter in the panel; hidden while zero.
 - **Schools challenge** (wall page): a ranked list with gold/silver/bronze discs, kg and jugs per school, managed in the panel.
-- **Notifications** (footer, every page): email field + "Quero avisos" with double opt-in (`api/avisos.php`), one-click unsubscribe; the parents tick "Avisar por email" when publishing news or an event. "Segue no WhatsApp" appears only when the panel has a channel link, centred at the right of the form.
+- **Notifications** (footer, every page): email field + "Quero avisos" with double opt-in (`api/avisos.php`; an address still unconfirmed gets no second confirmation email for 7 days, same on-screen reply), one-click unsubscribe; the parents tick "Avisar por email" when publishing news or an event. "Segue no WhatsApp" appears only when the panel has a channel link, centred at the right of the form.
 
 ### "Tampas por todo o lado" (map page)
 Visitors tap the map to mark their locality; points are rounded to about 5 km (`api/pins.php`, no personal data, 3 per day) and drawn as orange circles sized by count. The wording is always "localidade", never "terra".

@@ -26,6 +26,13 @@ guarda_gasta($db, $prova);
 $lang = ($b['lang'] ?? 'pt') === 'en' ? 'en' : 'pt';
 $q = $db->prepare('SELECT token, confirmado FROM subscritores WHERE email = ?'); $q->execute([$email]); $r = $q->fetch();
 if ($r && $r['confirmado']) responde(['ok' => true, 'ja' => true]);
+// Já pedido e por confirmar: não reenvia (senão o formulário servia para mandar emails a endereços alheios).
+// Responde como se tivesse enviado. Só volta a enviar passados 7 dias, para quem perdeu o primeiro email.
+if ($r) {
+  $c = $db->prepare('SELECT criado FROM subscritores WHERE email = ?'); $c->execute([$email]);
+  if (time() - (strtotime((string)$c->fetchColumn()) ?: 0) < 7 * 86400) { conta($db, 'avisos_repetido'); responde(['ok' => true]); }
+  $db->prepare('UPDATE subscritores SET criado = ? WHERE email = ?')->execute([date('c'), $email]);
+}
 $tok = $r['token'] ?? bin2hex(random_bytes(20));
 if (!$r) $db->prepare('INSERT INTO subscritores(email, token, confirmado, idioma, criado) VALUES (?,?,0,?,?)')->execute([$email, $tok, $lang, date('c')]);
 $ok = envia($email, $lang === 'en' ? 'Confirm: news from Hand in Hand for Martim' : 'Confirma: avisos do De mãos dadas pelo Martim',
