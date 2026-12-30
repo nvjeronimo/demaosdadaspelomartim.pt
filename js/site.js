@@ -402,7 +402,7 @@ document.querySelectorAll('[data-year]').forEach(e=>{e.textContent=new Date().ge
     if(!live){st.textContent=EN?'Sign-ups work on demaosdadaspelomartim.pt.':'A inscrição funciona em demaosdadaspelomartim.pt.';return}
     st.textContent=EN?'Sending…':'A enviar…';
     try{const j=await enviaComProva('/api/avisos.php',{email:em.value,lang:EN?'en':'pt',site:document.getElementById('av-site').value});
-      if(j.ok){f.reset();st.textContent=j.ja?(EN?'You are already signed up. Thank you!':'Já estás inscrito. Obrigado!'):(EN?'Almost there: check your email and confirm.':'Quase! Vai ao teu email e confirma a inscrição.');if(window.conta)conta('avisos_inscricao')}
+      if(j.ok){f.reset();st.textContent=EN?'Thank you! If you were not signed up yet, check your email and confirm.':'Obrigado! Se ainda não estavas inscrito, vai ao teu email e confirma a inscrição.';if(window.conta)conta('avisos_inscricao')}
       else st.textContent=j.why==='limite'?(EN?'Too many attempts, try again later.':'Demasiadas tentativas, tenta mais tarde.'):(EN?'That email did not work. Try again.':'Esse email não funcionou. Tenta outra vez.')}catch(err){st.textContent=EN?'We could not send it now. Try again later.':'Não conseguimos enviar agora. Tenta mais tarde.'}});
 })();
 

@@ -25,7 +25,8 @@ if (!limite($db, 'avisos', 4, 3600)) responde(['ok' => false, 'why' => 'limite']
 guarda_gasta($db, $prova);
 $lang = ($b['lang'] ?? 'pt') === 'en' ? 'en' : 'pt';
 $q = $db->prepare('SELECT token, confirmado FROM subscritores WHERE email = ?'); $q->execute([$email]); $r = $q->fetch();
-if ($r && $r['confirmado']) responde(['ok' => true, 'ja' => true]);
+// Já confirmado: mesma resposta que uma inscrição nova, para não revelar quem está inscrito.
+if ($r && $r['confirmado']) { conta($db, 'avisos_ja_inscrito'); responde(['ok' => true]); }
 // Já pedido e por confirmar: não reenvia (senão o formulário servia para mandar emails a endereços alheios).
 // Responde como se tivesse enviado. Só volta a enviar passados 7 dias, para quem perdeu o primeiro email.
 if ($r) {
